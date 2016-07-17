@@ -38,9 +38,9 @@ messaging的关键在于编译器为每一个类和对象构建的数据结构�
 >【注意】methodForSelector：需要谨慎处理它返回的指针
 
 ```objectivec
-    void (*setter)(id, SEL, BOOL)；
-    int i;
-    setter = (void (*)(id, SEL, BOOL))[target methodForSelector:@selector(setFilled:)];
-    for ( i = 0 ; i < 1000 ; i++ )
-        setter(targetList[i], @selector(setFilled:), YES);
+void (*setter)(id, SEL, BOOL)；
+int i;
+setter = (void (*)(id, SEL, BOOL))[target methodForSelector:@selector(setFilled:)];
+for ( i = 0 ; i < 1000 ; i++ )
+    setter(targetList[i], @selector(setFilled:), YES);
 ```
