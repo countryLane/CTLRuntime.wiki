@@ -45,6 +45,6 @@ for ( i = 0 ; i < 1000 ; i++ )
     setter(targetList[i], @selector(setFilled:), YES);
 ```
 
-正如[[Messaging|https://github.com/countryLane/CTLRuntime/wiki/Messaging#using-hidden-arguments]]所述，前2个参数是self和_cmd。
+正如[[Using Hidden Arguments|https://github.com/countryLane/CTLRuntime/wiki/Messaging#using-hidden-arguments]]所述，前2个参数是self和_cmd。
 
 >【注意】methodForSelector：方法是Cocoa runtime提供的，并不是Objective-C语言本身提供。 
