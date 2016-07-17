@@ -2,3 +2,5 @@ Objective-C尽量把编译期确定的事情挪到运行时，Objective-C不仅�
 
 ### runtime理论讲解: 
 https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40008048-CH1-SW1
+### runtime API：
+https://developer.apple.com/library/ios/documentation/Cocoa/Reference/ObjCRuntimeRef/index.html#//apple_ref/doc/uid/TP40001418
