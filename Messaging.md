@@ -17,6 +17,8 @@ messaging的关键在于编译器为每一个类和对象构建的数据结构�
 * 类的调度表。这个表把方法selectors和类方法具体的内存地址关联起来
 
 >【注意】尽管isa指针不完全是objective-c语言的一部分，但它是一个对象在Rumtime系统中运行所必须的。一个对象需要有objc_object结构体所拥有的每一个字段。然而，你几乎永远不用创建自己的根对象，因为从NSObject和NSProxy继承而来的对象已经自动包含了isa变量。
+
+
 ![Messaging Framework](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Art/messaging1.gif)
 
 ## Using Hidden Arguments
