@@ -24,9 +24,21 @@ messaging的关键在于编译器为每一个类和对象构建的数据结构�
 为了提升messaging过程的速度，runtime系统将已经使用过的selectors和对应的方法缓存起来。每个类有一个单独的缓存，其中既包含了继承而来的方法的selectors，又包含那些自身定义的方法的selectors。在查找调度表之前，通常先在类的方法缓存中查找（理论依据：使用过的方法可能会再次被使用）。如果这个方法的selector在缓存中，那么messaging仅仅比函数调用慢一点点。
 
 ## Using Hidden Arguments
-当objc_msgSend找到selector对应的函数实现时，还传入了2个隐藏实参：  
-1. receiver  
-2. selector  
+当objc_msgSend找到selector对应的函数实现时，还传入了2个隐藏实参:
+
+1. receiver
+2. selector
+
 之所以称之为隐藏，是因为这2个参数并不是声在定义函数的源代码中，它们是在代码已经编译完成后插入的。这2个参数分别是，self代表接收消息的对象，_cmd代表selector。self是函数定义中使用接收消息的对象的实例变量的途径。
 
 ## Getting a Method Address
+
+唯一绕开动态绑定的方法是获取到方法地址并直接像函数一样调用。有种case可能适合使用这个方式：当一个方法被调用多次，希望避免每次都messaging。通过NSObject的方法methodForSelector: 可以获取方法实现的函数指针。
+
+>【注意】methodForSelector：需要谨慎处理它返回的指针
+
+    void (*setter)(id, SEL, BOOL)；
+    int i;
+    setter = (void (*)(id, SEL, BOOL))[target methodForSelector:@selector(setFilled:)];
+    for ( i = 0 ; i < 1000 ; i++ )
+        setter(targetList[i], @selector(setFilled:), YES);
