@@ -18,9 +18,9 @@ messaging的关键在于编译器为每一个类和对象构建的数据结构�
 
 >【注意】尽管isa指针不完全是objective-c语言的一部分，但它是一个对象在Rumtime系统中运行所必须的。一个对象需要有objc_object结构体所拥有的每一个字段。然而，你几乎永远不用创建自己的根对象，因为从NSObject和NSProxy继承而来的对象已经自动包含了isa变量。
 
-
 ![Messaging Framework](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Art/messaging1.gif)
-
+当一个消息发送到一个对象，messaging会在对象的isa指针所指向的类结构体的调度表中，查找方法selector。如果找不到selector，objc_msgSend会按照这个类结构体指向父类指针，在父类中继续查找selector，就这样连续地向上层寻找，直到NSObject类，一旦中途找到这个selector，objc_msgSend会调用类调度表中selector对应的方法，并将接收到的数据传递给它。这就是为什么方法具体实现在放在runtime确定—动态绑定。
+为了提升messaging过程的速度，runtime系统将已经使用过的selectors和对应的方法缓存起来。每个类有一个单独的缓存，其中既包含了继承而来的方法的selectors，又包含那些自身定义的方法的selectors。在查找调度表之前，通常先在类的方法缓存中查找（理论依据：使用过的方法可能会再次被使用）。如果这个方法的selector在缓存中，那么messaging仅仅比函数调用慢一点点。
 ## Using Hidden Arguments
 
 ## Getting a Method Address
